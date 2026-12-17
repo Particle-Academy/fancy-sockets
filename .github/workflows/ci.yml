@@ -88,8 +88,16 @@ jobs:
 
       - name: Third-party dependency allowlist
         run: |
-          node .third-party-allowlist/third-party/check.mjs --repo .
-          node -e "require('node:fs').rmSync('.third-party-allowlist',{recursive:true,force:true})"
+          node -e "
+          const { spawnSync } = require('node:child_process');
+          const { rmSync } = require('node:fs');
+          const result = spawnSync(process.execPath, ['.third-party-allowlist/third-party/check.mjs', '--repo', '.'], { stdio: 'inherit' });
+          let code = result.status ?? 1;
+          if (result.error) console.error(result.error);
+          try { rmSync('.third-party-allowlist', { recursive: true, force: true }); }
+          catch (error) { console.error(error); if (code === 0) code = 1; }
+          process.exit(code);
+          "
 
       - uses: actions/setup-node@v7
         with:
