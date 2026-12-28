@@ -17,8 +17,8 @@ npm install @particle-academy/fancy-sockets
 ## Find it on the Fancy MCP server
 
 The catalog server is `https://ui.particle.academy/mcp` (streamable HTTP, no API
-key; MCP id `fancy-ui`). fancy-sockets is not listed there yet; it appears once
-published. Find it then with `search-backend-packages` (stack `node`).
+key; MCP id `fancy-ui`). Find this package with `search-backend-packages`
+(stack `node`).
 
 ## API essentials
 

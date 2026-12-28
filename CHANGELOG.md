@@ -8,6 +8,11 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation only: the README and the agent guide say that the package is on
+  the Fancy MCP catalog server. Nothing to do.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added
