@@ -8,20 +8,7 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
-### Fixed
-
-- Preserve the third-party checker exit code through checkout cleanup on Windows CI; a failed check can no longer report success.
-
-### Changed
-
-- **CI: the lab-certificate gate verifies against the lab's rotated key list.**
-  The lab's first signing key is retired: certificates it already issued still
-  verify, and nothing new it signs ever can. Consumers do nothing.
-
-- **Docs:** `AGENTS.md` is now the guide to using this package (install, how to find it on the Fancy MCP catalog server once it is listed, API essentials, traps), and it ships in the package. The contributor notes it held moved to `CONTRIBUTING.md`, and `CLAUDE.md` is now a symlink to it. The README points to the MCP server and to `AGENTS.md`. No code changed; nothing to do.
-- CI: re-pin org third-party allowlist to 2614224
-
-## [0.1.0] - 2026-11-15
+## [0.1.0] - 2026-12-28
 
 ### Added
 
@@ -54,3 +41,5 @@ version number is not a stability promise until 1.0; read the entry.
 - **Test dependencies `pusher-js` and `laravel-echo`**, under the framework
   test carve-out: the conformance suite drives the real clients Laravel apps
   ship. They are devDependencies and never reach a consumer.
+- **`AGENTS.md` ships in the package**: how to install and use it, its API
+  essentials and the traps to know about.
